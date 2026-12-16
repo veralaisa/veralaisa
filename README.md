@@ -23,16 +23,11 @@ Cerrado and the Amazon, using Google Earth Engine, machine learning and deep lea
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-fire-dark.svg">
     <img src="assets/card-fire-light.svg" width="49%" alt="MapBiomas Fire: annual and monthly burned-area maps of Brazil, Landsat 30 m, from 1985 to the present.">
   </picture></a>
-  <a href="https://github.com/veralaisa"><picture>
+  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-dl-dark.svg">
     <img src="assets/card-dl-light.svg" width="49%" alt="Fire scar detection in Brazil: burned-area mapping from Landsat and Sentinel-2 time series across Brazilian biomes.">
-  </picture></a>
+  </picture>
 </p>
-
-<!-- Publicações selecionadas (texto, para ser indexado). Ex.:
-**Selected publications**
-- Sobrenome, A.; Arruda, V. (2024). Título. *Periódico*, 00, 000. [doi:10.xxxx/xxxx](https://doi.org/10.xxxx/xxxx)
--->
 
 <br>
 
