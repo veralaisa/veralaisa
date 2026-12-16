@@ -50,5 +50,5 @@ Cerrado and the Amazon, using Google Earth Engine, machine learning and deep lea
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" width="100%" alt="Contributions in the last year, public repositories, stars, followers and most used languages">
+  <img src="assets/stats-light.svg" width="100%" alt="Contributions in the last year, public repositories and most used languages">
 </picture>

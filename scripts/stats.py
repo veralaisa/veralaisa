@@ -86,8 +86,7 @@ def render(theme, d):
     t, ramp = THEMES[theme], RAMP[theme]
     W, H = 1200, 400
     p = []
-    figures = [(f'{d["contributions"]:,}', "CONTRIBUTIONS, LAST YEAR"), (str(d["repos"]), "PUBLIC REPOSITORIES"),
-               (str(d["stars"]), "STARS"), (str(d["followers"]), "FOLLOWERS")]
+    figures = [(f'{d["contributions"]:,}', "CONTRIBUTIONS, LAST YEAR"), (str(d["repos"]), "PUBLIC REPOSITORIES")]
     for i, (num, label) in enumerate(figures):
         x = 2 + i * 300
         p.append(f'<text x="{x}" y="46" font-family="{SANS}" font-size="40" font-weight="700" letter-spacing="-1.2" fill="{t["text"]}">{num}</text>'
@@ -132,7 +131,7 @@ def main():
     d = fetch()
     for theme in THEMES:
         (OUT / f"stats-{theme}.svg").write_text(render(theme, d), encoding="utf-8")
-    print(f'ok: {d["contributions"]} contributions, {d["repos"]} repos, {d["stars"]} stars, {d["followers"]} followers')
+    print(f'ok: {d["contributions"]} contributions, {d["repos"]} repos')
 
 
 if __name__ == "__main__":
