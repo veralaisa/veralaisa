@@ -39,9 +39,9 @@ CARDS = [
     ),
     dict(
         key="dl",
-        title="Burned-area mapping with deep learning",
-        lines=["Fire scar detection from Landsat and Sentinel-2",
-               "time series in the Cerrado and the Amazon."],
+        title="Fire scar detection in Brazil",
+        lines=["Burned-area mapping from Landsat and Sentinel-2",
+               "time series across Brazilian biomes."],
         tags=["DEEP LEARNING", "SENTINEL-2", "TIME SERIES"],
     ),
 ]

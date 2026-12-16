@@ -25,7 +25,7 @@ Cerrado and the Amazon, using Google Earth Engine, machine learning and deep lea
   </picture></a>
   <a href="https://github.com/veralaisa"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/card-dl-dark.svg">
-    <img src="assets/card-dl-light.svg" width="49%" alt="Burned-area mapping with deep learning: fire scar detection from Landsat and Sentinel-2 time series.">
+    <img src="assets/card-dl-light.svg" width="49%" alt="Fire scar detection in Brazil: burned-area mapping from Landsat and Sentinel-2 time series across Brazilian biomes.">
   </picture></a>
 </p>
 
