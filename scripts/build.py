@@ -73,7 +73,7 @@ COVER = {FOREST: "#1f8d49", SAVANNA: "#7dc975", GRASS: "#d6bc74",
 COVER_LABEL = {FOREST: "forest", SAVANNA: "savanna", GRASS: "grassland",
                PASTURE: "pasture", WATER: "water", FARM: "farming"}
 
-FRESH, HOT, SCAR = "#ff9f1c", "#ffd166", "#a33a1f"
+FRESH, HOT, BURNED = "#ff9f1c", "#ffd166", "#c7361b"  # FRESH: só na varredura
 MONTH_NAMES = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
 # Frequência de fogo (amarelo -> vermelho -> vinho)
@@ -202,8 +202,8 @@ def header(theme):
         css.append(
             f".b{k}{{opacity:0;animation-name:b{k}}}"
             f"@keyframes b{k}{{0%,{pct(s)}{{opacity:0;fill:{HOT}}}{pct(s + 0.25)}{{opacity:1;fill:{HOT}}}"
-            f"{pct(s + 0.9)}{{opacity:1;fill:{FRESH}}}{pct(s + step + 0.6)},{pct(end)}{{opacity:1;fill:{SCAR}}}"
-            f"{pct(end + 0.6)},100%{{opacity:0;fill:{SCAR}}}}}"
+            f"{pct(s + 1.0)},{pct(end)}{{opacity:1;fill:{BURNED}}}"
+            f"{pct(end + 0.6)},100%{{opacity:0;fill:{BURNED}}}}}"
             f".s{k}{{opacity:0;animation-name:s{k}}}"
             f"@keyframes s{k}{{0%,{pct(s - 0.05)}{{opacity:0;transform:translateY(0)}}{pct(s)}{{opacity:1;transform:translateY(0)}}"
             f"{pct(s + 1.1)}{{opacity:1;transform:translateY({gh}px)}}{pct(s + 1.15)},100%{{opacity:0;transform:translateY({gh}px)}}}}"
@@ -216,7 +216,7 @@ def header(theme):
     css.append(
         ".rm{opacity:0}"
         "@media (prefers-reduced-motion: reduce){.a{animation:none!important}"
-        f"[class*=' b'],[class^='b']{{opacity:1;fill:{SCAR}}}.lb{{display:none}}.rm{{opacity:1}}"
+        f"[class*=' b'],[class^='b']{{opacity:1;fill:{BURNED}}}.lb{{display:none}}.rm{{opacity:1}}"
         ".scan{display:none}.pulse{animation:none}}"
         ".pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}"
     )
@@ -271,7 +271,7 @@ def header(theme):
 
     # Legenda
     present = [cls for cls in COVER_LABEL if cls in cover.values()]
-    items = [(COVER[c], COVER_LABEL[c]) for c in present] + [(FRESH, "new scar"), (SCAR, "older scar")]
+    items = [(COVER[c], COVER_LABEL[c]) for c in present] + [(BURNED, "burned area")]
     for i, (col, lab) in enumerate(items):
         x = gx + (i % 4) * 92
         y = gy + gh + 30 + (i // 4) * 22
@@ -375,7 +375,7 @@ def dl_art(theme):
         j = rnd.randint(-14, 14)
         col = f"#{max(0, min(255, rr + j)):02x}{max(0, min(255, gg + j)):02x}{max(0, min(255, bb + j)):02x}"
         p.append(f'<rect x="{ox + c * cs}" y="{oy + r * cs}" width="{cs}" height="{cs}" fill="{col}"/>')
-        m = FRESH if (r, c) in burned else ("#1c232b" if theme == "dark" else "#dfe4e9")
+        m = BURNED if (r, c) in burned else ("#1c232b" if theme == "dark" else "#dfe4e9")
         p.append(f'<rect x="{mx + c * cs}" y="{oy + r * cs}" width="{cs - 1}" height="{cs - 1}" rx="1.5" fill="{m}"/>')
     p.append(note(theme, ox, AY + 22, "LANDSAT · SWIR2 / NIR / RED"))
     p.append(note(theme, mx, AY + 22, "BURNED-AREA MASK"))
