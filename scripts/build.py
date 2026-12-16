@@ -52,8 +52,6 @@ STACK = [
     ("TOOLS", ["Earth Engine", "Python", "JavaScript", "QGIS"]),
 ]
 
-FOOTER = "Cerrado: where fire is part of the landscape"
-
 # ---------------------------------------------------------------------------
 # Estilo
 # ---------------------------------------------------------------------------
@@ -411,16 +409,6 @@ def stack(theme):
     return svg(W, y + 6, "".join(p), "Toolkit: " + ", ".join(i for _, its in STACK for i in its))
 
 
-def footer(theme):
-    t = THEMES[theme]
-    W, H = 1200, 70
-    dots = "".join(f'<rect x="{2 + i * 9}" y="30" width="6" height="6" rx="1.5" fill="{FREQ[i % len(FREQ)]}" opacity="{0.35 + 0.65 * (i % 3 == 0)}"/>'
-                   for i in range(12))
-    body = (f'<line x1="2" y1="12" x2="{W - 2}" y2="12" stroke="{t["faint"]}"/>{dots}'
-            f'<text x="{W - 2}" y="37" text-anchor="end" font-family="{MONO}" font-size="12" letter-spacing="1.4" '
-            f'fill="{t["muted"]}">{esc(FOOTER.upper())}</text>')
-    return svg(W, H, body, FOOTER)
-
 
 def main():
     for theme in THEMES:
@@ -432,7 +420,6 @@ def main():
             "card-fire": card(theme, CARDS[0], fire_frequency_art(theme)),
             "card-dl": card(theme, CARDS[1], dl_art(theme)),
             "stack": stack(theme),
-            "footer": footer(theme),
         }
         for name, content in files.items():
             (OUT / f"{name}-{theme}.svg").write_text(content, encoding="utf-8")

@@ -8,12 +8,8 @@ I map fire scars across Brazilian biomes with remote sensing. As technical coord
 burned-area mapping from the Landsat archive (1985 to the present), fire regimes and time series in the
 Cerrado and the Amazon, using Google Earth Engine, machine learning and deep learning.
 
-<!-- Preencha e descomente os links (aparecem como texto pesquisável):
-[ORCID](https://orcid.org/0000-0000-0000-0000) ·
-[Lattes](http://lattes.cnpq.br/0000000000000000) ·
-[Google Scholar](https://scholar.google.com/citations?user=XXXX) ·
-[LinkedIn](https://www.linkedin.com/in/XXXX)
--->
+[ORCID](https://orcid.org/0009-0002-3061-9595) ·
+[LinkedIn](https://www.linkedin.com/in/vera-la%C3%ADsa-da-silva-arruda-a75a30143)
 
 <br>
 
@@ -60,9 +56,4 @@ Cerrado and the Amazon, using Google Earth Engine, machine learning and deep lea
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <img src="assets/stats-light.svg" width="100%" alt="Contributions in the last year, public repositories, stars, followers and most used languages">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-  <img src="assets/footer-light.svg" width="100%" alt="Cerrado: where fire is part of the landscape">
 </picture>
